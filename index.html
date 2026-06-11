@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>할일 목록</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>할일 목록</h1>
+      <p class="subtitle">할일을 드래그하여 순서를 변경할 수 있어요</p>
+    </header>
+
+    <section class="main-panel">
+      <form class="add-form" id="addForm">
+        <input
+          type="text"
+          id="todoInput"
+          class="todo-input"
+          placeholder="새 할일을 입력하세요..."
+          autocomplete="off"
+          maxlength="200"
+        >
+        <button type="submit" class="btn btn-primary" id="addBtn">추가</button>
+      </form>
+
+      <p class="status-message" id="statusMessage" hidden></p>
+
+      <div class="stats" id="stats">
+        <span id="totalCount">전체 0개</span>
+        <span id="doneCount">완료 0개</span>
+      </div>
+
+      <ul class="todo-list" id="todoList"></ul>
+
+      <p class="empty-message" id="emptyMessage">할일이 없습니다. 새 할일을 추가해 보세요!</p>
+    </section>
+  </div>
+
+  <div class="modal-overlay" id="editModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">할일 수정</h2>
+      <form id="editForm">
+        <input
+          type="text"
+          id="editInput"
+          class="todo-input"
+          maxlength="200"
+          required
+        >
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelEdit">취소</button>
+          <button type="submit" class="btn btn-primary" id="saveEditBtn">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
